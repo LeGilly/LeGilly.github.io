@@ -51,6 +51,11 @@ the `MAINTAINING.md` files.
 - Whenever something is decided or changed in how a project works, update the matching `MAINTAINING.md`.
 - Quick notes he leaves for later go in the project's `TODO.md`, so the next session sees them.
 - Long-running work (benchmarks, long test runs) gets a time estimate before starting; he may stop it.
+- **One conversation per task** (in the claude.ai Project "legilly website projects"): follow-ups on the same
+  task, like fixes on its open pull request, stay in its conversation; the next task starts a new one, even
+  in the same project. Work across several projects (shared rules, the shared bar) is one task and one
+  conversation. A conversation that changed something ends with `/legilly-wrap-up` (TODO.md, decisions,
+  tests, pull request), so the next one starts from the repos, not from old chats.
 
 ## Versions and releases
 
