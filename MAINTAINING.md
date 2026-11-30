@@ -24,17 +24,19 @@ the `MAINTAINING.md` files.
   interesting or odd in it. "Plan mode only" means: no code.
 - **Answer from the code, not from memory** (the project's own, the game's, the upstream mod's), and say
   what was checked. For bigger or debatable changes, give the options with numbers and wait for his go.
-- The owner commits and pushes with GitHub Desktop. An assistant writes the files into the repo folder,
-  **reads them back and diffs** them against what it meant to write (use a fresh staging folder per batch:
-  an earlier session wrote stale copies by reusing one), and suggests a one-line commit summary. It never
-  commits or pushes.
-- Commit summaries are written `X.Y.Z : what changed`, with the project's new version (e.g.
-  `1.6.0 : Show how many halos were added in the last two weeks`). A change that needs no new version
-  (see Versions) uses the project's current version.
-- He often commits and pushes right away, and says "committed" or "pushed". Once a version is pushed, further
-  changes go into the next version. If unsure whether it's pushed yet, ask, or assume it is.
-- Keep each file's line endings as they are (`ba-halo-game` and `irc-idlerpg-web` use Windows CRLF; the
-  others LF).
+- **Changes arrive as pull requests; only the owner merges.** An assistant works in a clone of the repo
+  from GitHub, on a branch of its own, runs the tests, pushes the branch and opens a pull request. It never
+  pushes to `main`. The owner reviews the diff and the test result on the pull request page and merges it
+  there; that merge is what publishes a site or releases a mod. He then pulls in GitHub Desktop to update
+  his PC copy. Details: "Working in a Claude session".
+- Commit summaries and pull request titles are written `X.Y.Z : what changed`, with the project's new
+  version (e.g. `1.6.0 : Show how many halos were added in the last two weeks`). A change that needs no new
+  version (see Versions) uses the project's current version.
+- An open pull request is pending, a merged one is done. Fixes asked for on an open pull request go into
+  the same branch and version; once it's merged, further changes get a new pull request and the next version.
+- Line endings: git stores text files with LF (`* text=auto` in `.gitattributes`); the owner's Windows
+  copies of `ba-halo-game` and `irc-idlerpg-web` use CRLF. Write LF in a clone; when writing directly into
+  the owner's folders, keep each file's line endings as they are.
 - Whenever something is decided or changed in how a project works, update the matching `MAINTAINING.md`.
 - Quick notes he leaves for later go in the project's `TODO.md`, so the next session sees them.
 - Long-running work (benchmarks, long test runs) gets a time estimate before starting; he may stop it.
@@ -193,11 +195,34 @@ The website rules above (security policy, shared bar and themes, GitHub Pages) d
 
 ## Working in a Claude session
 
-- The repos are on the owner's PC; an assistant reaches them through the device tools. Those refuse writes
-  into `.github/workflows/`: send workflow files to the owner to place by hand.
-- The live sites aren't reachable from the session, so tests run offline:
-  - Hub: stage the other three sites' html/css/js (plus Halo's `config.json` and `halos/halos.json`), then
-    `LEGILLY_SITES=<folder> CHROME_PATH=/usr/bin/google-chrome npm test`.
-  - Who's that Halo?: stage the three test halos (shiroko, hoshino, nonomi `.webp`) with `halos.json`, set
-    `LEGILLY_SHARED` to a staged copy of the hub's `shared/` and `CHROME_PATH=/usr/bin/google-chrome`.
-  - Mods: `CHROME_PATH=/usr/bin/google-chrome npm test` (the exact command is in each project's Testing).
+### Through GitHub (the default)
+
+1. The session has the six project repos attached with write access. Clone the one to work on
+   (`git clone --depth 1 https://github.com/LeGilly/<repo>`); a session can also clone all six side by side,
+   which the hub's tests need.
+2. Start from the newest `main` (fetch first if the clone is older than this session's start).
+3. Branch: `<project>-X.Y.Z` for a new version (e.g. `fcp-1.14.1`, `hub-1.4.1`), one branch and one pull
+   request per version; `<project>-docs-<topic>` for a change that needs no new version.
+4. Make the change, update tests, CHANGELOG and MAINTAINING as the rules above say, and run the tests in the
+   session (below). Commit with the summary line as the message.
+5. Push the branch and open a pull request against `main`: title = the commit summary, description = what
+   changed and why, what was tested, and anything the owner should check by eye or in the game.
+6. GitHub runs "Tests" on the branch. A ✗ is fixed on the same branch before asking the owner to merge.
+7. `ba-halo-game`: the halo bot commits to `main` weekly; if the pull request conflicts, rebase the branch
+   onto the new `main`.
+
+### Through the owner's PC
+
+The desktop app's device tools reach `Documents\GitHub` on the owner's PC. Use them only for what GitHub
+doesn't have: the Steam game installs, game saves, screenshots. They refuse writes into `.github/workflows/`.
+If a file has to be written into his folders after all, **read it back and diff** it against what was meant (use a
+fresh staging folder per batch: an earlier session wrote stale copies by reusing one).
+
+### Running the tests in a session
+
+The live sites aren't reachable from the session, so tests run against local copies, with
+`CHROME_PATH=/usr/bin/google-chrome`:
+
+- Hub: clone the other site repos next to it, then `LEGILLY_SITES=<folder holding them> npm test`.
+- Anime Dashboard, Who's that Halo?: `LEGILLY_SHARED=<hub clone>/shared npm test`.
+- Mods: `npm test` (the exact command is in each project's Testing section).
