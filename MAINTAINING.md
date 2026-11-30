@@ -35,11 +35,14 @@ the `MAINTAINING.md` files.
 - **Changes arrive as pull requests; only the owner merges.** An assistant works in a clone of the repo
   from GitHub, on a branch of its own, runs the tests, pushes the branch and opens a pull request. It never
   pushes to `main`. The owner reviews the diff and the test result on the pull request page and merges it
-  there; that merge is what publishes a site or releases a mod. He then pulls in GitHub Desktop to update
+  there with **Squash and merge** (one commit on `main` per pull request, titled with the pull request's
+  title); that merge is what publishes a site or releases a mod. He then pulls in GitHub Desktop to update
   his PC copy. Details: "Working in a Claude session".
-- Commit summaries and pull request titles are written `X.Y.Z : what changed`, with the project's new
-  version (e.g. `1.6.0 : Show how many halos were added in the last two weeks`). A change that needs no new
-  version (see Versions) uses the project's current version.
+- Pull request titles (and so the commit on `main`) are a one-line summary of what changed. **Only a change
+  with a new version starts with it**: `X.Y.Z : what changed` (e.g. `1.6.0 : Show how many halos were added
+  in the last two weeks`), so the list of pull requests shows which one shipped which version. A change that
+  needs no new version (see Versions) has no version in its title (e.g. `Let small, clear fixes skip the plan
+  step`). Commits inside a branch follow the same rule; they disappear into the squash anyway.
 - An open pull request is pending, a merged one is done. Fixes asked for on an open pull request go into
   the same branch and version; once it's merged, further changes get a new pull request and the next version.
 - Line endings: git stores text files with LF (`* text=auto` in `.gitattributes`); the owner's Windows
