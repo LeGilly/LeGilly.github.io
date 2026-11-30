@@ -22,6 +22,14 @@ the `MAINTAINING.md` files.
   what it found (from the code, data or game files) and the approach it suggests, then waits for the owner's
   go before writing or changing any file. The owner reviews that plan and may push back on anything
   interesting or odd in it. "Plan mode only" means: no code.
+- **Small fixes skip the plan step** and go straight to a pull request marked "Small fix, no plan step" (said
+  in the chat too), when all of these hold: a bug fix or an obvious slip (typo, wrong label, broken link, a
+  test updated after a deliberate change), not a feature or a behaviour change; the cause is clear from the
+  code and there is one sensible fix; one project, under about 20 lines outside tests; covered by a test
+  (added if missing). Always planned first, however small: a new feature or option, any change to how a bot
+  behaves, a fix with several options or a trade-off, the shared bar, themes or security policy, the mods'
+  wrapping of upstream, and the dashboard's Cloudflare relay. The owner's answer to a small fix is merging
+  it or not.
 - **Answer from the code, not from memory** (the project's own, the game's, the upstream mod's), and say
   what was checked. For bigger or debatable changes, give the options with numbers and wait for his go.
 - **Changes arrive as pull requests; only the owner merges.** An assistant works in a clone of the repo
