@@ -14,7 +14,7 @@ the `MAINTAINING.md` files.
 | `ba-halo-game` | https://legilly.com/ba-halo-game/ | Game |
 | `irc-idlerpg-web` | https://legilly.com/irc-idlerpg-web/ | Game (the one the owner returns to least: keep changes minimal) |
 | `frozen-cookies-plus` | https://github.com/LeGilly/frozen-cookies-plus | Game mod (Cookie Clicker), under Idle game optimisers |
-| `autotrimps-plus` | https://github.com/LeGilly/autotrimps-plus | Game mod (Trimps); not listed on the hub yet (`docs/HUB_BRIEF.md` there) |
+| `autotrimps-plus` | https://github.com/LeGilly/autotrimps-plus | Game mod (Trimps); not listed on the hub yet |
 
 ## How the owner works
 
@@ -158,7 +158,10 @@ Dashboard and Halo tests load `https://legilly.com/shared/` live. The hub's test
 
 A game mod (not a website): its address in the bar and the card title is its GitHub repository (the README
 explains and installs it), and the card's button is **Download**, to `<repo>/releases/latest`. Step 3
-doesn't apply. Its `docs/HUB_BRIEF.md` says how to describe it.
+doesn't apply.
+
+Card text: two sentences written from the project's README ("What it does"), not a list of features that
+would drift. For a mod, say it's a hobby project and credit the authors of the script it builds on.
 
 ## Game mods (Frozen Cookies Plus, AutoTrimps Plus)
 
@@ -175,7 +178,7 @@ The website rules above (security policy, shared bar and themes, GitHub Pages) d
   (Discord, Steam discussions, guides), cited in the project's `docs/GAME_NOTES.md`; say when a value is
   our own guess. The owner reviews them against those sources.
 - **Docs in each mod:** `docs/GAME_NOTES.md` (game facts verified in the code, with where), `TODO.md`
-  (where work stands), `docs/HUB_BRIEF.md` (how to describe it on the hub).
+  (where work stands).
 - **Releases:** push to `main` → "Tests" runs → if it passes, "Release" builds the mod and creates release
   `vX.Y.Z` with the zip attached, its notes taken from the changelog. A push without a new version creates
   nothing. Build output (`Steam/`, `dist/`, `.game/`) is ignored by git.
